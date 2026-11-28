@@ -18,7 +18,7 @@ public class Virus {
         alive = true;
 
         try {
-            virusImage = ImageIO.read(new File("virus.png")); // insert file name
+            virusImage = ImageIO.read(new File("objects/virus.png")); // insert file name
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -40,7 +40,6 @@ public class Virus {
         return null;
     }
 
-    @Override
 	public void paintComponent(Graphics g) {
         if (alive) {
             g.drawImage(virusImage, x, y, null);

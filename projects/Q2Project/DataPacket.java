@@ -1,7 +1,7 @@
 import java.awt.Graphics;
 import java.io.File;
 import java.io.IOException;
-import javax.imageio.imageIO;
+import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 
 // this class is a data packet projectile fired upward by the player
@@ -18,7 +18,7 @@ public class DataPacket {
         this.active = true;
 
         try {
-            packetImage = ImageIO.read(new File("datapacket.png"));
+            packetImage = ImageIO.read(new File("objects/datapacket.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -31,7 +31,6 @@ public class DataPacket {
         }
     }
 
-    @Override
 	public void paintComponent(Graphics g) {
         if (active) {
             g.drawImage(packetImage, x, y, null);

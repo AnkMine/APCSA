@@ -16,8 +16,8 @@ public class FirewallBlock {
         health = 3;
        
         try {
-            healthyImage = ImageIO.read(new File("firewall_healthy.png")); // insert file name
-            damagedImage = ImageIO.read(new File("firewall_damaged.png"));
+            healthyImage = ImageIO.read(new File("objects/firewall_healthy.png")); // insert file name
+            damagedImage = ImageIO.read(new File("objects/firewall_damaged.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -27,7 +27,6 @@ public class FirewallBlock {
         health--;
     }
 
-    @Override
 	public void paintComponent(Graphics g) {
         if (health > 1) {
             g.drawImage(healthyImage, x, y, null);

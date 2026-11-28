@@ -20,13 +20,13 @@ public class GlitchBomb {
 
 
         try {
-            bombImage = ImageIO.read(new File("glitchbomb.png")); // insert file name
+            bombImage = ImageIO.read(new File("objects/glitchbomb.png")); // insert file name
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public void move() {
+    public void move(int screenHeight) {
         y += speed;
         if (y > screenHeight) { 
             active = false;
@@ -34,7 +34,6 @@ public class GlitchBomb {
     }
 
 
-    @Override
 	public void paintComponent(Graphics g) {
         if (active) {
             g.drawImage(bombImage, x, y, null);

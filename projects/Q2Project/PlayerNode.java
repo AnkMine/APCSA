@@ -14,7 +14,7 @@ public class PlayerNode {
         y = startY;
 
         try {
-            playerImage = ImageIO.read(new File("playernode.png")); // insert file name
+            playerImage = ImageIO.read(new File("objects/playernode.png")); // insert file name
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -32,7 +32,6 @@ public class PlayerNode {
         }
     }
 
-    @Override
 	public void paintComponent(Graphics g) {
         g.drawImage(playerImage, x, y, null); // insert image name
     }
