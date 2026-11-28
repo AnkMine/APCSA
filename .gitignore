@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+*.class
+
+# nested cloned repos, tracked separately on github
+APCSA_Weeks/week12/Oct28PartnerAPCSA/
+APCSA_Weeks/week8/
