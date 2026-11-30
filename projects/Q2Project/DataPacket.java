@@ -1,27 +1,19 @@
 import java.awt.Graphics;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
+import java.awt.Color;
 
 // this class is a data packet projectile fired upward by the player
 public class DataPacket {
 
     private int x, y, speed;
     private boolean active;
-    private BufferedImage packetImage;
+    private final int WIDTH = 8;
+    private final int HEIGHT = 24;
 
     public DataPacket(int startX, int startY) {
         this.x = startX;
         this.y = startY;
         this.speed = 8;
         this.active = true;
-
-        try {
-            packetImage = ImageIO.read(new File("objects/datapacket.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     public void move() {
@@ -31,9 +23,12 @@ public class DataPacket {
         }
     }
 
-	public void paintComponent(Graphics g) {
+	public void draw(Graphics g) {
         if (active) {
-            g.drawImage(packetImage, x, y, null);
+            g.setColor(new Color(150, 220, 255));
+            g.fillRect(x + 2, y, 4, HEIGHT);
+            g.setColor(Color.WHITE);
+            g.fillRect(x + 3, y + 4, 2, HEIGHT - 8);
         }
         
     }
@@ -55,11 +50,11 @@ public class DataPacket {
     }
 
     public int getWidth() {
-        return packetImage.getWidth() - 10;
+        return WIDTH;
     }
 
     public int getHeight() {
-        return packetImage.getHeight() - 10;
+        return HEIGHT;
     }
 
 

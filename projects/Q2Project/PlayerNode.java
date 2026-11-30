@@ -1,39 +1,38 @@
 import java.awt.Graphics;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
+import java.awt.Color;
 
 public class PlayerNode {
 
     private int x, y, speed;
-    public BufferedImage playerImage;
+    private final int WIDTH = 60;
+    private final int HEIGHT = 30;
 
     public PlayerNode(int startX, int startY) {
         x = startX;
         y = startY;
-
-        try {
-            playerImage = ImageIO.read(new File("objects/playernode.png")); // insert file name
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        speed = 10;
     }
 
     public void moveLeft() {
-        if (x > 0) {
+        if (x > 20) {
             x -= speed;
         }
     }
 
     public void moveRight(int screenWidth) {
-        if (x + getWidth() < screenWidth) {
+        if (x + WIDTH < screenWidth - 20) {
             x += speed;
         }
     }
 
-	public void paintComponent(Graphics g) {
-        g.drawImage(playerImage, x, y, null); // insert image name
+	public void draw(Graphics g) {
+        g.setColor(new Color(0, 255, 220));
+        int[] xPoints = {x, x + WIDTH / 2, x + WIDTH};
+        int[] yPoints = {y + HEIGHT, y, y, + HEIGHT};
+        g.fillPolygon(xPoints, yPoints, 3);
+
+        g.setColor(Color.WHITE);
+        g.fillOval(x + WIDTH / 2 - 6, y + 10, 12, 12);
     }
 
 
@@ -46,11 +45,11 @@ public class PlayerNode {
     }
 
     public int getWidth() {
-        return playerImage.getWidth() - 10;
+        return WIDTH;
     }
 
     public int getHeight() {
-        return playerImage.getHeight() - 10;
+        return HEIGHT;
     }
 
 }

@@ -1,27 +1,19 @@
 import java.awt.Graphics;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
+import java.awt.Color;
 
 
 public class Virus {
 
     private int x, y, speed;
-    private BufferedImage virusImage;
     private boolean alive;
+    private final int WIDTH = 44;
+    private final int HEIGHT = 32;
 
     public Virus(int startX, int startY) {
         x = startX;
         y = startY;
         speed = 2;
         alive = true;
-
-        try {
-            virusImage = ImageIO.read(new File("objects/virus.png")); // insert file name
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     public void move() {
@@ -29,20 +21,25 @@ public class Virus {
     }
 
     public void reverseDirection() {
-        speed -= speed;
+        speed = -speed;
         y += 15;
     }
 
     public GlitchBomb dropBomb() {
         if (Math.random() < 0.005) {
-            return new GlitchBomb(x + getWidth() / 2, y + getHeight());
+            return new GlitchBomb(x + WIDTH / 2, y + HEIGHT);
         }
         return null;
     }
 
-	public void paintComponent(Graphics g) {
+	public void draw(Graphics g) {
         if (alive) {
-            g.drawImage(virusImage, x, y, null);
+            g.setColor(new Color(255, 60, 60));
+            g.fillRect(x + 6, y + 4, WIDTH - 12, HEIGHT - 8);
+
+            g.setColor(Color.YELLOW);
+            g.fillRect(x + 10, y + 10, 6, 6);
+            g.fillRect(x + 28, y + 10, 6, 6);
         }
         
     }
@@ -64,10 +61,10 @@ public class Virus {
     }
 
     public int getWidth() {
-        return virusImage.getWidth() - 10;
+        return WIDTH;
     }
 
     public int getHeight() {
-        return virusImage.getHeight() - 10;
+        return HEIGHT;
     }
 }
