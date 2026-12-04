@@ -18,7 +18,14 @@ public class Runner {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        screen.animate();
+        // run the game loop off the event thread so key presses and buttons still work
+        // (same animate() pattern as classwork, just started on its own thread)
+        Thread gameLoop = new Thread() {
+            public void run() {
+                screen.animate();
+            }
+        };
+        gameLoop.start();
 
 
         
