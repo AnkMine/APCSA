@@ -174,7 +174,7 @@ public class ArcadeGame {
             // for loop scrolls through each alive virus, moves it, and checks bounds
             for(int i = 0; i < virusArray.length; i++) {
                 Virus v = virusArray[i];
-                if (v != null && v.isAlive()) {
+                if (v.isAlive()) {
                     activeViruses++;
 
                     // checks if the virus touched a side wall
@@ -200,7 +200,7 @@ public class ArcadeGame {
             // reverse the whole formation once per wall hit, then drop a row
             if (hitWall) {
                 for (int i = 0; i < virusArray.length; i++) {
-                    if(virusArray[i] != null && virusArray[i].isAlive()) {
+                    if(virusArray[i].isAlive()) {
                         virusArray[i].reverseDirection();
                         // clamp x back inside the bound so it doesn't glitch
                         if (virusArray[i].getX() <= 30) {
@@ -217,7 +217,7 @@ public class ArcadeGame {
             // for loop asks each alive virus for a bomb until one drops this frame
             for(int i = 0; i < virusArray.length; i++) {
                 Virus v = virusArray[i];
-                if (v != null && v.isAlive() && !bombDroppedThisFrame) {
+                if (v.isAlive() && !bombDroppedThisFrame) {
                     GlitchBomb newBomb = v.dropBomb();
                     if (newBomb != null) {
                         // finds an empty or dead bomb slot and puts the new bomb there
@@ -280,7 +280,7 @@ public class ArcadeGame {
                 // check collision with viruses
                 for (int j = 0; j < virusArray.length; j++) {
                     Virus v = virusArray[j];
-                    if (v != null && v.isAlive()) {
+                    if (v.isAlive()) {
                         if (isOverlapping(p.getX(), p.getY(), p.getWidth(), p.getHeight(),
                                           v.getX(), v.getY(), v.getWidth(), v.getHeight())) {
                             
@@ -303,7 +303,7 @@ public class ArcadeGame {
                 if (p.isActive()) {
                     for (int k = 0; k < firewallArray.length; k++) {
                         FirewallBlock fb = firewallArray[k];
-                        if (fb != null && fb.getHealth() > 0) {
+                        if (fb.getHealth() > 0) {
                             if (isOverlapping(p.getX(), p.getY(), p.getWidth(), p.getHeight(),
                                               fb.getX(), fb.getY(), fb.getWidth(), fb.getHeight())) {
 
@@ -326,7 +326,7 @@ public class ArcadeGame {
                 // check collision with firewall barriers
                 for (int k = 0; k < firewallArray.length; k++) {
                     FirewallBlock fb = firewallArray[k];
-                    if (fb != null && fb.getHealth() > 0) {
+                    if (fb.getHealth() > 0) {
                         if (isOverlapping(b.getX(), b.getY(), b.getWidth(), b.getHeight(),
                                         fb.getX(), fb.getY(), fb.getWidth(), fb.getHeight())) {
 
@@ -394,13 +394,13 @@ public class ArcadeGame {
 
     // player movement methods, one step per call, held keys handled in update();
     public void movePlayerLeft() {
-        if ((state == 1 || state == 2) && player != null) {
+        if ((state == 1 || state == 2)) {
             player.moveLeft();
         }
     }
 
     public void movePlayerRight() {
-        if ((state == 1 || state == 2) && player != null) {
+        if ((state == 1 || state == 2)) {
             player.moveRight(SCREEN_WIDTH);
         }
     }
@@ -658,21 +658,19 @@ public class ArcadeGame {
     // draws all the game objects, firewalls first then viruses, ship, and projectiles
     private void drawGameplayEntities(Graphics g) {
         for (int i = 0; i < firewallArray.length; i++) {
-            if (firewallArray[i] != null && firewallArray[i].getHealth() > 0) {
+            if (firewallArray[i].getHealth() > 0) {
                 firewallArray[i].draw(g);
             }
         }
 
         for (int i = 0; i < virusArray.length; i++) {
-            if (virusArray[i] != null && virusArray[i].isAlive()) {
+            if (virusArray[i].isAlive()) {
                 virusArray[i].draw(g);
             }
         }
 
         // player drawn after viruses so an overlapping bomb or virus cant hide the ship
-        if (player != null) {
-            player.draw(g);
-        }
+        player.draw(g);
 
         for (int i = 0; i < packetArray.length; i++) {
             if (packetArray[i] != null && packetArray[i].isActive()) {
