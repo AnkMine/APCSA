@@ -6,3 +6,8 @@
 # nested cloned repos, tracked separately on github
 APCSA_Weeks/week12/Oct28PartnerAPCSA/
 APCSA_Weeks/week8/
+
+# keep the quarter 2 project local, not on github
+projects/Quarter 2 Project/
+
+projects/.tmp/
